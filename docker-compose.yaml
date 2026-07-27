@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      TZ: UTC
+    container_name: idealo
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
